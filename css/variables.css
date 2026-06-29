@@ -1,0 +1,75 @@
+:root {
+  /* Light mode colors */
+  --bg-base:        #F2F2F7;
+  --bg-surface:     #FFFFFF;
+  --bg-elevated:    #F9FAFB;
+  --bg-glass:       rgba(255, 255, 255, 0.72);
+  --border:         rgba(0, 0, 0, 0.08);
+  --border-strong:  rgba(0, 0, 0, 0.15);
+  --text-primary:   #1C1C1E;
+  --text-secondary: #8E8E93;
+  --text-tertiary:  #C7C7CC;
+  --accent:         #007AFF;
+  --accent-hover:   #0062CC;
+  --accent-light:   rgba(0, 122, 255, 0.10);
+  --success:        #34C759;
+  --warning:        #FF9500;
+  --danger:         #FF3B30;
+  --shadow-sm:      0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md:      0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-lg:      0 12px 40px rgba(0, 0, 0, 0.14);
+  --shadow-glow:    0 0 0 4px rgba(0, 122, 255, 0.20);
+
+  /* Border radii */
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 999px;
+
+  /* Process colors */
+  --p-color-1:    #BFD7FF;  --p-label-1:    #003087;
+  --p-color-2:    #B5F2D0;  --p-label-2:    #00522B;
+  --p-color-3:    #FFE4A0;  --p-label-3:    #6B4900;
+  --p-color-4:    #FFBDBA;  --p-label-4:    #7A1810;
+  --p-color-5:    #E2D9FF;  --p-label-5:    #3B1FA8;
+  --p-color-6:    #FFD6AE;  --p-label-6:    #7A3900;
+  --p-idle:       #E5E7EB;  --p-label-idle: #6B7280;
+
+  /* Typography */
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* Easing */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Durations */
+  --dur-fast: 150ms;
+  --dur-mid:  280ms;
+  --dur-slow: 500ms;
+}
+
+[data-theme="dark"] {
+  --bg-base:        #000000;
+  --bg-surface:     #1C1C1E;
+  --bg-elevated:    #2C2C2E;
+  --bg-glass:       rgba(28, 28, 30, 0.80);
+  --border:         rgba(255, 255, 255, 0.08);
+  --border-strong:  rgba(255, 255, 255, 0.15);
+  --text-primary:   #FFFFFF;
+  --text-secondary: #8E8E93;
+  --text-tertiary:  #48484A;
+  --accent:         #0A84FF;
+  --accent-hover:   #409CFF;
+  --accent-light:   rgba(10, 132, 255, 0.15);
+  --success:        #30D158;
+  --warning:        #FF9F0A;
+  --danger:         #FF453A;
+  --shadow-sm:      0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-md:      0 4px 16px rgba(0, 0, 0, 0.40);
+  --shadow-lg:      0 12px 40px rgba(0, 0, 0, 0.60);
+  --shadow-glow:    0 0 0 4px rgba(10, 132, 255, 0.25);
+}

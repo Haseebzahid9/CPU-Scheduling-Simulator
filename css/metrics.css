@@ -1,0 +1,115 @@
+.metrics-empty-state {
+  text-align: center;
+  padding: 40px 32px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+.metrics-table th {
+  background: var(--bg-elevated);
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  transition: background var(--dur-fast);
+}
+
+.metrics-table td {
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  transition: background var(--dur-fast);
+}
+
+.metrics-table tr:last-child td {
+  border-bottom: none;
+}
+
+.metrics-table tbody tr {
+  transition: background var(--dur-fast);
+}
+
+.metrics-table tbody tr:hover td {
+  background: var(--accent-light);
+}
+
+.metrics-table tr.best-wt td {
+  background: rgba(52, 199, 89, 0.08);
+}
+
+.metrics-table tr.best-wt td:first-child {
+  border-left: 3px solid var(--success);
+}
+
+[data-theme="dark"] .metrics-table tr.best-wt td {
+  background: rgba(48, 209, 88, 0.10);
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.stat-card {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  transition: box-shadow var(--dur-mid), transform var(--dur-mid) var(--ease-spring);
+  animation: scale-in 350ms var(--ease-spring) both;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  display: inline;
+}
+
+.stat-unit {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-left: 4px;
+  font-family: var(--font-body);
+}
+
+#metrics-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}

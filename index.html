@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduler — Operating Systems</title>
+  <meta name="description" content="Interactive CPU Scheduling Simulator — FCFS, SJF, Round Robin, Priority">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS — load order matters -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/input-panel.css">
+  <link rel="stylesheet" href="css/gantt.css">
+  <link rel="stylesheet" href="css/metrics.css">
+  <link rel="stylesheet" href="css/comparison.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-theme="light">
+
+  <div class="app-shell">
+
+    <!-- ── HEADER ─────────────────────────────────────────────── -->
+    <header class="app-header glass-panel">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8" fill="none" style="color:var(--accent)"/>
+            <rect x="12" y="12" width="8" height="8" rx="1.5" fill="currentColor" style="color:var(--accent)"/>
+            <line x1="16" y1="2" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--accent)"/>
+            <line x1="16" y1="25" x2="16" y2="30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--accent)"/>
+            <line x1="2" y1="16" x2="7" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--accent)"/>
+            <line x1="25" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--accent)"/>
+            <circle cx="6" cy="6" r="1.5" fill="currentColor" style="color:var(--accent); opacity:0.5"/>
+            <circle cx="26" cy="6" r="1.5" fill="currentColor" style="color:var(--accent); opacity:0.5"/>
+            <circle cx="6" cy="26" r="1.5" fill="currentColor" style="color:var(--accent); opacity:0.5"/>
+            <circle cx="26" cy="26" r="1.5" fill="currentColor" style="color:var(--accent); opacity:0.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-eyebrow">Operating Systems</span>
+          <h1 class="brand-title">CPU Scheduler</h1>
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <div class="algo-selector-group">
+          <select id="algorithm-select" class="ios-select">
+            <option value="fcfs">FCFS</option>
+            <option value="sjf">SJF (Non-Preemptive)</option>
+            <option value="rr">Round Robin</option>
+            <option value="priority">Priority Scheduling</option>
+          </select>
+          <div id="quantum-group" class="quantum-group hidden">
+            <label class="quantum-label" for="time-quantum">Quantum</label>
+            <input id="time-quantum" type="number" min="1" value="3" class="quantum-input">
+          </div>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" title="Toggle theme">
+          ☾
+        </button>
+
+        <button id="run-btn" class="btn-primary">
+          <span class="btn-icon">▶</span>
+          Run Simulation
+        </button>
+      </nav>
+    </header>
+
+    <!-- ── MAIN ───────────────────────────────────────────────── -->
+    <main class="app-main">
+
+      <!-- SECTION 1: PROCESS INPUT -->
+      <section class="panel" id="input-section">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow">Configuration</span>
+            <h2 class="panel-title">Processes</h2>
+          </div>
+          <div class="panel-actions">
+            <button class="btn-ghost btn-sm" id="btn-add">+ Add</button>
+            <button class="btn-ghost btn-sm" id="btn-random">⟳ Random</button>
+            <button class="btn-ghost btn-sm btn-danger" id="btn-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="process-table" id="process-table">
+            <thead>
+              <tr>
+                <th class="col-num">#</th>
+                <th>Process</th>
+                <th>Arrival Time</th>
+                <th>Burst Time</th>
+                <th id="priority-header" class="hidden">Priority</th>
+                <th class="col-action"></th>
+              </tr>
+            </thead>
+            <tbody id="process-tbody">
+              <!-- rows injected by main.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="validation-msg" class="validation-msg hidden"></div>
+      </section>
+
+      <!-- SECTION 2: GANTT CHART -->
+      <section class="panel" id="gantt-section">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow" id="gantt-algo-label">—</span>
+            <h2 class="panel-title">Gantt Chart</h2>
+          </div>
+          <div class="gantt-meta" id="gantt-meta"></div>
+        </div>
+
+        <div class="gantt-container" id="gantt-container">
+          <div class="gantt-empty-state" id="gantt-empty">
+            <div class="empty-icon">⏱</div>
+            <p>Run a simulation to visualize CPU execution</p>
+          </div>
+          <div class="gantt-track" id="gantt-track"></div>
+          <div class="gantt-axis"  id="gantt-axis"></div>
+          <div class="gantt-legend" id="gantt-legend"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: METRICS -->
+      <section class="panel" id="metrics-section">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow">Output</span>
+            <h2 class="panel-title">Performance Metrics</h2>
+          </div>
+          <div class="panel-actions">
+            <button class="btn-ghost btn-sm" id="btn-export-csv">↓ CSV</button>
+            <button class="btn-ghost btn-sm" id="btn-copy">⎘ Copy</button>
+          </div>
+        </div>
+
+        <div class="metrics-empty-state" id="metrics-empty">
+          <p>No results yet. Run a simulation above.</p>
+        </div>
+
+        <div class="table-wrapper hidden" id="metrics-wrapper">
+          <table class="metrics-table" id="metrics-table">
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th title="Arrival Time">AT</th>
+                <th title="Burst Time">BT</th>
+                <th title="Completion Time">CT</th>
+                <th title="Waiting Time">WT</th>
+                <th title="Turnaround Time">TAT</th>
+                <th title="Response Time">RT</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="stat-cards" id="stat-cards"></div>
+      </section>
+
+      <!-- SECTION 4: COMPARISON -->
+      <section class="panel" id="comparison-section">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-eyebrow">Analysis</span>
+            <h2 class="panel-title">Algorithm Comparison</h2>
+          </div>
+        </div>
+
+        <div class="comparison-empty-state" id="comparison-empty">
+          <p>Comparison will appear after simulation.</p>
+        </div>
+
+        <div class="comparison-grid hidden" id="comparison-grid"></div>
+
+        <div class="chart-section hidden" id="chart-section">
+          <h3 class="chart-title">Avg Waiting Time Comparison</h3>
+          <div class="bar-chart" id="bar-chart-wt"></div>
+          <h3 class="chart-title">Avg Turnaround Time Comparison</h3>
+          <div class="bar-chart" id="bar-chart-tat"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </div>
+
+  <!-- ── SCRIPTS — load order is critical ────────────────────── -->
+  <script src="js/state.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/algorithms/fcfs.js"></script>
+  <script src="js/algorithms/sjf.js"></script>
+  <script src="js/algorithms/roundRobin.js"></script>
+  <script src="js/algorithms/priority.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/gantt.js"></script>
+  <script src="js/metrics.js"></script>
+  <script src="js/comparison.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
