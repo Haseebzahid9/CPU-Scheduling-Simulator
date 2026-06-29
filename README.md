@@ -11,6 +11,9 @@
 </p>
 
 <p>
+  <a href="https://cpu-scheduling-simulator-ten.vercel.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white" alt="Live Demo"/>
+  </a>
   <a href="https://github.com/Haseebzahid9/cpu-scheduling-simulator">
     <img src="https://img.shields.io/badge/GitHub-Haseebzahid9-181717?logo=github&logoColor=white" alt="GitHub"/>
   </a>
@@ -25,7 +28,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/Haseebzahid9/cpu-scheduling-simulator">View Demo</a>
+  <a href="https://cpu-scheduling-simulator-ten.vercel.app/">🚀 Live Demo</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Haseebzahid9/cpu-scheduling-simulator/issues/new?template=bug_report.md">Report a Bug</a>
   &nbsp;·&nbsp;
